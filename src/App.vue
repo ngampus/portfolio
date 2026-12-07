@@ -3,7 +3,7 @@ import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import gsap from 'gsap'
 import { contents, type Locale } from './content'
 import { social } from './content/social'
-import type { SceneHandle } from './three/networkScene'
+import { initNetworkScene, type SceneHandle } from './three/networkScene'
 
 let sceneHandle: SceneHandle | null = null
 
@@ -19,28 +19,17 @@ function toggleLocale() {
 
 onMounted(() => {
   document.documentElement.lang = locale.value
-  // Lazy-init the immersive 3D background after first paint; a WebGL failure
-  // simply leaves the CSS background in place.
-  const startScene = () => {
-    import('./three/networkScene')
-      .then(({ initNetworkScene }) => {
-        const canvas = document.getElementById('scene-bg') as HTMLCanvasElement | null
-        if (canvas) {
-          try {
-            sceneHandle = initNetworkScene(canvas)
-          } catch {
-            sceneHandle = null
-          }
-        }
-      })
-      .catch(() => {
-        sceneHandle = null
-      })
-  }
-  if ('requestIdleCallback' in window) {
-    ;(window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(startScene, { timeout: 1200 })
-  } else {
-    setTimeout(startScene, 250)
+  // v3: init the immersive 3D background IMMEDIATELY on mount — v2's
+  // idle-deferred lazy init left a flat dark page for ~5–6 s, so visitors
+  // concluded there was no 3D at all. A WebGL failure simply leaves the
+  // CSS background in place.
+  const canvas = document.getElementById('scene-bg') as HTMLCanvasElement | null
+  if (canvas) {
+    try {
+      sceneHandle = initNetworkScene(canvas)
+    } catch {
+      sceneHandle = null
+    }
   }
   gsap.from('.reveal', {
     y: 28,
@@ -96,8 +85,8 @@ onBeforeUnmount(() => {
           <a class="btn btn-ghost" href="#contact">{{ c.hero.ctaContact }}</a>
         </div>
       </div>
-      <div class="hero-photo reveal">
-        <img src="/profile.jpg" :alt="c.hero.photoAlt" width="460" height="460" />
+      <div class="hero-photo">
+        <img src="/profile.jpg" :alt="c.hero.photoAlt" width="460" height="460" loading="eager" fetchpriority="high" decoding="sync" />
       </div>
     </section>
 

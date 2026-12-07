@@ -63,7 +63,9 @@ export function initNetworkScene(canvas: HTMLCanvasElement): SceneHandle | null 
   renderer.setSize(window.innerWidth, window.innerHeight)
 
   const scene = new THREE.Scene()
-  scene.fog = new THREE.FogExp2(0x0b0e13, 0.016)
+  // v3: fog density cut substantially (0.016 → 0.007) so the scene reads as a
+  // bold foreground experience instead of a dimmed wallpaper.
+  scene.fog = new THREE.FogExp2(0x0b0e13, 0.007)
 
   const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 200)
   camera.position.set(0, 0, 27)
@@ -92,14 +94,33 @@ export function initNetworkScene(canvas: HTMLCanvasElement): SceneHandle | null 
   }
   pos.set(base)
 
+  // Soft round glow sprite, generated procedurally on a canvas — without a
+  // map, PointsMaterial renders hard squares (visible in the v2 inspection).
+  const spriteCanvas = document.createElement('canvas')
+  spriteCanvas.width = 64
+  spriteCanvas.height = 64
+  const sctx = spriteCanvas.getContext('2d')
+  if (sctx) {
+    const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32)
+    grad.addColorStop(0, 'rgba(255,255,255,1)')
+    grad.addColorStop(0.35, 'rgba(255,255,255,0.85)')
+    grad.addColorStop(0.7, 'rgba(255,255,255,0.25)')
+    grad.addColorStop(1, 'rgba(255,255,255,0)')
+    sctx.fillStyle = grad
+    sctx.fillRect(0, 0, 64, 64)
+  }
+  const spriteTexture = new THREE.CanvasTexture(spriteCanvas)
+
   const pointsGeo = new THREE.BufferGeometry()
   pointsGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
   const pointsMat = new THREE.PointsMaterial({
     color: NODE_COLOR,
-    size: 0.32,
+    size: 0.62,
     sizeAttenuation: true,
+    map: spriteTexture,
     transparent: true,
-    opacity: 0.9,
+    alphaTest: 0.01,
+    opacity: 1,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   })
@@ -122,7 +143,7 @@ export function initNetworkScene(canvas: HTMLCanvasElement): SceneHandle | null 
   const linksMat = new THREE.LineBasicMaterial({
     color: ACCENT,
     transparent: true,
-    opacity: 0.16,
+    opacity: 0.34,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   })
@@ -133,23 +154,26 @@ export function initNetworkScene(canvas: HTMLCanvasElement): SceneHandle | null 
   const core = new THREE.Group()
   const wire = new THREE.Mesh(
     new THREE.IcosahedronGeometry(5.2, 1),
-    new THREE.MeshBasicMaterial({ color: ACCENT, wireframe: true, transparent: true, opacity: 0.5 }),
+    new THREE.MeshBasicMaterial({ color: ACCENT, wireframe: true, transparent: true, opacity: 0.85 }),
   )
   const innerWire = new THREE.Mesh(
     new THREE.IcosahedronGeometry(3.1, 0),
-    new THREE.MeshBasicMaterial({ color: 0xd7e5ff, wireframe: true, transparent: true, opacity: 0.65 }),
+    new THREE.MeshBasicMaterial({ color: 0xd7e5ff, wireframe: true, transparent: true, opacity: 0.9 }),
   )
   const coreGlow = new THREE.Mesh(
     new THREE.IcosahedronGeometry(5.35, 1),
     new THREE.MeshBasicMaterial({
       color: ACCENT,
       transparent: true,
-      opacity: 0.05,
+      opacity: 0.08,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     }),
   )
   core.add(wire, innerWire, coreGlow)
+  // v3: scale the core up ~1.4× so it reads as a hero object, not a detail
+  // half-hidden behind the nodes.
+  core.scale.setScalar(1.4)
   world.add(core)
 
   // --- Interaction state ----------------------------------------------------
@@ -259,9 +283,10 @@ export function initNetworkScene(canvas: HTMLCanvasElement): SceneHandle | null 
     rig.rotation.y = scrollSmooth * Math.PI * 0.85
     rig.rotation.x = scrollSmooth * 0.28
 
-    // Pointer parallax on the camera (lerped).
-    camTarget.x += (pointer.x * 2.4 - camTarget.x) * 0.045
-    camTarget.y += (-pointer.y * 1.5 - camTarget.y) * 0.045
+    // Pointer parallax on the camera (lerped). v3: amplitude raised ~3×
+    // (2.4 → 7.2 x, 1.5 → 4.5 y) — v2's was imperceptible in live testing.
+    camTarget.x += (pointer.x * 7.2 - camTarget.x) * 0.05
+    camTarget.y += (-pointer.y * 4.5 - camTarget.y) * 0.05
     camera.position.x = camTarget.x
     camera.position.y = camTarget.y
     camera.lookAt(0, rig.position.y * 0.4, 0)
@@ -325,6 +350,7 @@ export function initNetworkScene(canvas: HTMLCanvasElement): SceneHandle | null 
         const mat = (mesh as THREE.Mesh).material as THREE.Material | undefined
         if (mat) mat.dispose()
       })
+      spriteTexture.dispose()
       renderer.dispose()
     },
   }
