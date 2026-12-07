@@ -3,7 +3,7 @@ import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import gsap from 'gsap'
 import { contents, type Locale } from './content'
 import { social } from './content/social'
-import { initNetworkScene, type SceneHandle } from './three/networkScene'
+import { initHeroScene, type SceneHandle } from './three/heroScene'
 
 let sceneHandle: SceneHandle | null = null
 
@@ -19,14 +19,13 @@ function toggleLocale() {
 
 onMounted(() => {
   document.documentElement.lang = locale.value
-  // v3: init the immersive 3D background IMMEDIATELY on mount — v2's
-  // idle-deferred lazy init left a flat dark page for ~5–6 s, so visitors
-  // concluded there was no 3D at all. A WebGL failure simply leaves the
-  // CSS background in place.
+  // v4: init the 3D hero scene IMMEDIATELY on mount (lesson from v2's
+  // idle-deferred init, kept from v3). A WebGL failure simply leaves the
+  // CSS cream-gradient fallback in place.
   const canvas = document.getElementById('scene-bg') as HTMLCanvasElement | null
   if (canvas) {
     try {
-      sceneHandle = initNetworkScene(canvas)
+      sceneHandle = initHeroScene(canvas)
     } catch {
       sceneHandle = null
     }
@@ -84,9 +83,6 @@ onBeforeUnmount(() => {
           <a class="btn btn-primary" href="#experience">{{ c.hero.ctaExperience }}</a>
           <a class="btn btn-ghost" href="#contact">{{ c.hero.ctaContact }}</a>
         </div>
-      </div>
-      <div class="hero-photo">
-        <img src="/profile.jpg" :alt="c.hero.photoAlt" width="460" height="460" loading="eager" fetchpriority="high" decoding="sync" />
       </div>
     </section>
 
