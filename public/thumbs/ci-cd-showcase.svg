@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f6ecd7"/>
+  <circle cx="60" cy="70" r="110" fill="#fbeed3"/>
+  <circle cx="750" cy="540" r="120" fill="#fbeed3"/>
+  <!-- branch merge path -->
+  <path d="M300 302 C300 372 460 372 460 302" fill="none" stroke="#7d94c4" stroke-width="5" stroke-dasharray="10 9"/>
+  <circle cx="300" cy="352" r="9" fill="#7d94c4"/>
+  <circle cx="460" cy="352" r="9" fill="#7d94c4"/>
+  <!-- pipeline track -->
+  <line x1="140" y1="250" x2="620" y2="250" stroke="#24304a" stroke-width="7" stroke-linecap="round"/>
+  <!-- stage 1: code -->
+  <circle cx="140" cy="250" r="54" fill="#ffffff" stroke="#2f6bd8" stroke-width="7"/>
+  <path d="M122 228 l-24 22 l24 22 M178 228 l24 22 l-24 22" fill="none" stroke="#2f6bd8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="158" y1="222" x2="142" y2="278" stroke="#2f6bd8" stroke-width="7" stroke-linecap="round"/>
+  <!-- stage 2: package -->
+  <circle cx="300" cy="250" r="54" fill="#ffffff" stroke="#f07f13" stroke-width="7"/>
+  <g>
+    <polygon points="300,222 328,238 300,254 272,238" fill="#ffb066"/>
+    <polygon points="272,238 300,254 300,286 272,270" fill="#f07f13"/>
+    <polygon points="328,238 300,254 300,286 328,270" fill="#d96c0b"/>
+  </g>
+  <!-- stage 3: gear / test -->
+  <circle cx="460" cy="250" r="54" fill="#ffffff" stroke="#2f6bd8" stroke-width="7"/>
+  <g fill="#2f6bd8">
+    <rect x="454" y="216" width="12" height="16" rx="3"/>
+    <rect x="454" y="268" width="12" height="16" rx="3"/>
+    <rect x="426" y="244" width="16" height="12" rx="3"/>
+    <rect x="478" y="244" width="16" height="12" rx="3"/>
+    <g transform="rotate(45 460 250)">
+      <rect x="454" y="216" width="12" height="16" rx="3"/>
+      <rect x="454" y="268" width="12" height="16" rx="3"/>
+      <rect x="426" y="244" width="16" height="12" rx="3"/>
+      <rect x="478" y="244" width="16" height="12" rx="3"/>
+    </g>
+    <circle cx="460" cy="250" r="17"/>
+  </g>
+  <circle cx="460" cy="250" r="7" fill="#ffffff"/>
+  <!-- stage 4: done -->
+  <circle cx="620" cy="250" r="54" fill="#3fae6a"/>
+  <path d="M592 250 l20 20 l38 -42" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- stage caption bars (abstract) -->
+  <g fill="#d9cdb2">
+    <rect x="102" y="322" width="76" height="10" rx="5"/>
+    <rect x="262" y="322" width="76" height="10" rx="5"/>
+    <rect x="422" y="322" width="76" height="10" rx="5"/>
+    <rect x="582" y="322" width="76" height="10" rx="5"/>
+  </g>
+  <!-- three platform cards -->
+  <g>
+    <rect x="86" y="420" width="188" height="104" rx="14" fill="#ffffff" stroke="#e0d4b8" stroke-width="3"/>
+    <rect x="310" y="420" width="188" height="104" rx="14" fill="#ffffff" stroke="#e0d4b8" stroke-width="3"/>
+    <rect x="534" y="420" width="188" height="104" rx="14" fill="#ffffff" stroke="#e0d4b8" stroke-width="3"/>
+    <circle cx="112" cy="446" r="7" fill="#2f6bd8"/>
+    <circle cx="336" cy="446" r="7" fill="#f07f13"/>
+    <circle cx="560" cy="446" r="7" fill="#0d2450"/>
+    <g fill="#dbe7fd">
+      <rect x="106" y="468" width="120" height="10" rx="5"/>
+      <rect x="330" y="468" width="120" height="10" rx="5"/>
+      <rect x="554" y="468" width="120" height="10" rx="5"/>
+      <rect x="106" y="490" width="84" height="10" rx="5"/>
+      <rect x="330" y="490" width="84" height="10" rx="5"/>
+      <rect x="554" y="490" width="84" height="10" rx="5"/>
+    </g>
+    <g stroke="#3fae6a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M238 442 l6 7 l13 -14"/>
+      <path d="M462 442 l6 7 l13 -14"/>
+      <path d="M686 442 l6 7 l13 -14"/>
+    </g>
+  </g>
+</svg>

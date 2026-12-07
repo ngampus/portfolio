@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f6ecd7"/>
+  <circle cx="92" cy="96" r="90" fill="#fbeed3"/>
+  <circle cx="716" cy="500" r="120" fill="#fbeed3"/>
+  <!-- cloud -->
+  <g fill="#dceafe">
+    <circle cx="298" cy="218" r="58"/>
+    <circle cx="378" cy="180" r="80"/>
+    <circle cx="460" cy="220" r="54"/>
+    <rect x="240" y="216" width="274" height="58"/>
+  </g>
+  <g fill="#ffffff" opacity="0.8">
+    <rect x="292" y="206" width="86" height="11" rx="5"/>
+    <rect x="292" y="230" width="128" height="11" rx="5"/>
+  </g>
+  <!-- dotted connectors -->
+  <g stroke="#7d94c4" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16">
+    <line x1="316" y1="292" x2="262" y2="356"/>
+    <line x1="452" y1="292" x2="520" y2="356"/>
+  </g>
+  <!-- server blocks -->
+  <g>
+    <rect x="168" y="360" width="150" height="118" rx="13" fill="#0d2450"/>
+    <rect x="482" y="360" width="150" height="118" rx="13" fill="#0d2450"/>
+    <g fill="#6ea8fe">
+      <circle cx="192" cy="388" r="6"/>
+      <circle cx="506" cy="388" r="6"/>
+      <circle cx="192" cy="446" r="6" opacity="0.6"/>
+      <circle cx="506" cy="446" r="6" opacity="0.6"/>
+    </g>
+    <g fill="#274b85">
+      <rect x="208" y="381" width="86" height="13" rx="6"/>
+      <rect x="522" y="381" width="86" height="13" rx="6"/>
+      <rect x="208" y="410" width="62" height="13" rx="6"/>
+      <rect x="522" y="410" width="62" height="13" rx="6"/>
+      <rect x="208" y="439" width="86" height="13" rx="6"/>
+      <rect x="522" y="439" width="86" height="13" rx="6"/>
+    </g>
+  </g>
+  <!-- shield with check -->
+  <path d="M400 336 L458 358 L458 420 C458 472 432 504 400 520 C368 504 342 472 342 420 L342 358 Z" fill="#f07f13"/>
+  <path d="M400 352 L442 369 L442 418 C442 460 424 486 400 500 C376 486 358 460 358 418 L358 369 Z" fill="#ffb066" opacity="0.45"/>
+  <path d="M370 424 l21 21 l40 -44" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ground -->
+  <ellipse cx="400" cy="528" rx="300" ry="20" fill="#eee1c6"/>
+</svg>

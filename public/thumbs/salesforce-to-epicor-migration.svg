@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f6ecd7"/>
+  <circle cx="720" cy="520" r="130" fill="#fbeed3"/>
+  <ellipse cx="400" cy="540" rx="330" ry="26" fill="#eee1c6"/>
+  <!-- source cloud platform -->
+  <g fill="#2f6bd8">
+    <circle cx="168" cy="226" r="56"/>
+    <circle cx="228" cy="196" r="70"/>
+    <circle cx="292" cy="228" r="52"/>
+    <rect x="112" y="222" width="232" height="62"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="150" y="216" width="90" height="12" rx="6"/>
+    <rect x="150" y="240" width="130" height="12" rx="6"/>
+    <rect x="150" y="264" width="70" height="12" rx="6" opacity="0.7"/>
+  </g>
+  <!-- transfer arrows -->
+  <rect x="368" y="196" width="76" height="20" fill="#f07f13"/>
+  <polygon points="444,186 486,206 444,226" fill="#f07f13"/>
+  <rect x="386" y="262" width="76" height="20" fill="#2f6bd8"/>
+  <polygon points="386,252 344,272 386,292" fill="#2f6bd8"/>
+  <!-- target server stack -->
+  <g>
+    <rect x="516" y="158" width="196" height="46" rx="11" fill="#0d2450"/>
+    <rect x="516" y="216" width="196" height="46" rx="11" fill="#0d2450"/>
+    <rect x="516" y="274" width="196" height="46" rx="11" fill="#0d2450"/>
+    <g fill="#6ea8fe">
+      <circle cx="540" cy="181" r="6"/>
+      <circle cx="540" cy="239" r="6"/>
+      <circle cx="540" cy="297" r="6"/>
+    </g>
+    <g fill="#274b85">
+      <rect x="560" y="174" width="120" height="13" rx="6"/>
+      <rect x="560" y="232" width="96" height="13" rx="6"/>
+      <rect x="560" y="290" width="120" height="13" rx="6"/>
+    </g>
+  </g>
+  <!-- database cylinder -->
+  <path d="M306 428 v58 a94 22 0 0 0 188 0 v-58 z" fill="#f59e42"/>
+  <ellipse cx="400" cy="428" rx="94" ry="22" fill="#ffb066"/>
+  <path d="M306 458 a94 22 0 0 0 188 0" fill="none" stroke="#d96c0b" stroke-width="5"/>
+  <ellipse cx="400" cy="428" rx="52" ry="11" fill="#f07f13" opacity="0.55"/>
+  <!-- small gear accents -->
+  <g fill="#7d94c4">
+    <circle cx="120" cy="420" r="17"/>
+    <circle cx="668" cy="428" r="13"/>
+  </g>
+  <g fill="#f6ecd7">
+    <circle cx="120" cy="420" r="7"/>
+    <circle cx="668" cy="428" r="5"/>
+  </g>
+</svg>

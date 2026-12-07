@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#e9f0fd"/>
+  <circle cx="716" cy="512" r="120" fill="#dce8fc"/>
+  <circle cx="70" cy="80" r="90" fill="#dce8fc"/>
+  <!-- browser window -->
+  <rect x="90" y="104" width="620" height="408" rx="16" fill="#ffffff"/>
+  <path d="M90 120 a16 16 0 0 1 16 -16 h588 a16 16 0 0 1 16 16 v30 h-620 z" fill="#0d2450"/>
+  <g>
+    <circle cx="122" cy="127" r="7" fill="#f07f13"/>
+    <circle cx="148" cy="127" r="7" fill="#ffb066"/>
+    <circle cx="174" cy="127" r="7" fill="#3fae6a"/>
+  </g>
+  <rect x="470" y="117" width="210" height="20" rx="10" fill="#274b85"/>
+  <!-- bar chart panel -->
+  <rect x="118" y="176" width="272" height="308" rx="12" fill="#f3ead9"/>
+  <line x1="146" y1="448" x2="364" y2="448" stroke="#24304a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="158" y="330" width="38" height="118" rx="5" fill="#2f6bd8"/>
+  <rect x="212" y="272" width="38" height="176" rx="5" fill="#f07f13"/>
+  <rect x="266" y="356" width="38" height="92" rx="5" fill="#3fae6a"/>
+  <rect x="320" y="238" width="38" height="210" rx="5" fill="#2f6bd8"/>
+  <rect x="146" y="200" width="110" height="12" rx="6" fill="#d9cdb2"/>
+  <!-- pie panel -->
+  <rect x="414" y="176" width="268" height="146" rx="12" fill="#f3ead9"/>
+  <circle cx="482" cy="249" r="42" fill="#2f6bd8"/>
+  <path d="M482 249 L482 207 A42 42 0 0 1 524 249 Z" fill="#f07f13"/>
+  <path d="M482 249 L524 249 A42 42 0 0 1 452 278 Z" fill="#3fae6a"/>
+  <g>
+    <rect x="548" y="216" width="14" height="14" rx="4" fill="#2f6bd8"/>
+    <rect x="570" y="219" width="66" height="9" rx="4" fill="#d9cdb2"/>
+    <rect x="548" y="242" width="14" height="14" rx="4" fill="#f07f13"/>
+    <rect x="570" y="245" width="52" height="9" rx="4" fill="#d9cdb2"/>
+    <rect x="548" y="268" width="14" height="14" rx="4" fill="#3fae6a"/>
+    <rect x="570" y="271" width="60" height="9" rx="4" fill="#d9cdb2"/>
+  </g>
+  <!-- line chart panel -->
+  <rect x="414" y="338" width="268" height="146" rx="12" fill="#f3ead9"/>
+  <polyline points="438,446 478,404 518,426 558,378 598,400 656,356" fill="none" stroke="#f07f13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0d2450">
+    <circle cx="438" cy="446" r="5"/>
+    <circle cx="478" cy="404" r="5"/>
+    <circle cx="518" cy="426" r="5"/>
+    <circle cx="558" cy="378" r="5"/>
+    <circle cx="598" cy="400" r="5"/>
+    <circle cx="656" cy="356" r="5"/>
+  </g>
+</svg>

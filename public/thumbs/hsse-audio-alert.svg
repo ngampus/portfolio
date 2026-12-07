@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f6ecd7"/>
+  <circle cx="700" cy="80" r="130" fill="#fbeed3"/>
+  <circle cx="112" cy="98" r="42" fill="#ffb066"/>
+  <g fill="#ffffff">
+    <ellipse cx="560" cy="105" rx="58" ry="24"/>
+    <ellipse cx="605" cy="92" rx="42" ry="20"/>
+    <ellipse cx="240" cy="80" rx="48" ry="19"/>
+    <ellipse cx="278" cy="68" rx="34" ry="16"/>
+  </g>
+  <!-- warning zone on the road -->
+  <rect x="452" y="392" width="300" height="150" rx="18" fill="#f07f13" opacity="0.16"/>
+  <rect x="452" y="392" width="300" height="150" rx="18" fill="none" stroke="#f07f13" stroke-width="5" stroke-dasharray="16 12"/>
+  <!-- road -->
+  <rect x="0" y="478" width="800" height="64" fill="#24304a"/>
+  <line x1="0" y1="510" x2="800" y2="510" stroke="#f3ead9" stroke-width="6" stroke-dasharray="42 30"/>
+  <rect x="0" y="542" width="800" height="58" fill="#e8dcc0"/>
+  <!-- speaker with sound waves -->
+  <rect x="498" y="290" width="16" height="32" rx="3" fill="#24304a"/>
+  <path d="M514 286 L552 264 L552 348 L514 324 Z" fill="#24304a"/>
+  <path d="M572 280 q24 26 0 52" fill="none" stroke="#f07f13" stroke-width="7" stroke-linecap="round"/>
+  <path d="M594 264 q38 42 0 84" fill="none" stroke="#f07f13" stroke-width="7" stroke-linecap="round"/>
+  <!-- warning sign -->
+  <rect x="684" y="298" width="10" height="146" fill="#24304a"/>
+  <path d="M689 214 L738 298 L640 298 Z" fill="#f07f13" stroke="#24304a" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="685" y="250" width="8" height="22" rx="4" fill="#ffffff"/>
+  <circle cx="689" cy="284" r="5" fill="#ffffff"/>
+  <!-- van -->
+  <rect x="205" y="290" width="34" height="18" rx="6" fill="#f07f13"/>
+  <rect x="105" y="310" width="215" height="126" rx="14" fill="#2f6bd8"/>
+  <path d="M320 336 L392 336 L428 384 L428 436 L320 436 Z" fill="#2f6bd8"/>
+  <path d="M332 348 L386 348 L412 382 L332 382 Z" fill="#bcd4fb"/>
+  <rect x="128" y="332" width="80" height="14" rx="7" fill="#6ea8fe"/>
+  <rect x="128" y="358" width="120" height="12" rx="6" fill="#2456ad"/>
+  <rect x="128" y="382" width="96" height="12" rx="6" fill="#2456ad"/>
+  <circle cx="168" cy="452" r="27" fill="#24304a"/>
+  <circle cx="168" cy="452" r="11" fill="#9aa5b8"/>
+  <circle cx="382" cy="452" r="27" fill="#24304a"/>
+  <circle cx="382" cy="452" r="11" fill="#9aa5b8"/>
+</svg>

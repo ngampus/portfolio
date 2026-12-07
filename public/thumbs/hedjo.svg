@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#eef6e9"/>
+  <circle cx="716" cy="84" r="110" fill="#e0f0da"/>
+  <circle cx="84" cy="520" r="120" fill="#e0f0da"/>
+  <!-- leaf -->
+  <path d="M128 436 C124 252 246 128 384 112 C396 258 302 396 172 448 C146 458 126 458 128 436 Z" fill="#3fae6a"/>
+  <path d="M146 432 C206 330 268 224 344 138" fill="none" stroke="#2c7f4c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M196 340 q34 -6 52 -30 M232 262 q32 -8 46 -32" fill="none" stroke="#2c7f4c" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#8fd0a5">
+    <circle cx="120" cy="150" r="13"/>
+    <circle cx="176" cy="96" r="9"/>
+    <circle cx="86" cy="216" r="8"/>
+  </g>
+  <!-- dashboard panel -->
+  <rect x="356" y="138" width="384" height="330" rx="18" fill="#ffffff"/>
+  <path d="M356 156 a18 18 0 0 1 18 -18 h348 a18 18 0 0 1 18 18 v26 h-384 z" fill="#0d2450"/>
+  <g fill="#ffffff">
+    <circle cx="386" cy="163" r="6"/>
+    <circle cx="410" cy="163" r="6" opacity="0.65"/>
+    <circle cx="434" cy="163" r="6" opacity="0.4"/>
+  </g>
+  <!-- line chart -->
+  <polyline points="392,268 452,232 508,250 566,204 624,222 700,178" fill="none" stroke="#f07f13" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0d2450">
+    <circle cx="392" cy="268" r="6"/>
+    <circle cx="452" cy="232" r="6"/>
+    <circle cx="508" cy="250" r="6"/>
+    <circle cx="566" cy="204" r="6"/>
+    <circle cx="624" cy="222" r="6"/>
+    <circle cx="700" cy="178" r="6"/>
+  </g>
+  <!-- bar chart -->
+  <line x1="392" y1="428" x2="704" y2="428" stroke="#24304a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="404" y="352" width="46" height="76" rx="6" fill="#3fae6a"/>
+  <rect x="478" y="318" width="46" height="110" rx="6" fill="#2f6bd8"/>
+  <rect x="552" y="372" width="46" height="56" rx="6" fill="#f07f13"/>
+  <rect x="626" y="296" width="46" height="132" rx="6" fill="#3fae6a"/>
+</svg>

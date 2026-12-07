@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#fdeeda"/>
+  <circle cx="724" cy="76" r="100" fill="#fbeed3"/>
+  <circle cx="70" cy="520" r="110" fill="#fbeed3"/>
+  <!-- speech bubbles -->
+  <g>
+    <rect x="84" y="140" width="118" height="74" rx="18" fill="#6ea8fe"/>
+    <polygon points="120,214 120,248 156,214" fill="#6ea8fe"/>
+    <g fill="#ffffff">
+      <circle cx="118" cy="177" r="8"/>
+      <circle cx="144" cy="177" r="8"/>
+      <circle cx="170" cy="177" r="8"/>
+    </g>
+    <rect x="596" y="104" width="96" height="60" rx="16" fill="#ffb066"/>
+    <polygon points="636,164 636,192 662,164" fill="#ffb066"/>
+    <g fill="#ffffff">
+      <circle cx="622" cy="134" r="7"/>
+      <circle cx="644" cy="134" r="7"/>
+      <circle cx="666" cy="134" r="7"/>
+    </g>
+  </g>
+  <!-- document -->
+  <rect x="252" y="104" width="300" height="404" rx="10" fill="#ffffff"/>
+  <polygon points="512,104 552,144 512,144" fill="#f3ead9"/>
+  <rect x="252" y="104" width="300" height="404" rx="10" fill="none" stroke="#e8d9bd" stroke-width="3"/>
+  <rect x="288" y="142" width="150" height="19" rx="9" fill="#f07f13"/>
+  <rect x="288" y="182" width="100" height="11" rx="5" fill="#d9cdb2"/>
+  <g fill="#c9d4e8">
+    <rect x="288" y="226" width="228" height="12" rx="6"/>
+    <rect x="288" y="254" width="204" height="12" rx="6"/>
+    <rect x="288" y="282" width="228" height="12" rx="6"/>
+    <rect x="288" y="310" width="168" height="12" rx="6"/>
+  </g>
+  <g fill="#2f6bd8">
+    <circle cx="296" cy="366" r="6"/>
+    <circle cx="296" cy="400" r="6"/>
+    <circle cx="296" cy="434" r="6"/>
+  </g>
+  <g fill="#c9d4e8">
+    <rect x="316" y="360" width="180" height="12" rx="6"/>
+    <rect x="316" y="394" width="200" height="12" rx="6"/>
+    <rect x="316" y="428" width="150" height="12" rx="6"/>
+  </g>
+  <!-- pencil -->
+  <g transform="rotate(38 622 428)">
+    <rect x="610" y="316" width="26" height="152" fill="#2f6bd8"/>
+    <polygon points="610,468 636,468 623,506" fill="#f6d7a8"/>
+    <polygon points="618,486 628,486 623,506" fill="#24304a"/>
+    <rect x="610" y="300" width="26" height="16" rx="4" fill="#f07f13"/>
+  </g>
+  <!-- sparkles -->
+  <g stroke="#f07f13" stroke-width="6" stroke-linecap="round">
+    <path d="M196 300 v26 M183 313 h26"/>
+    <path d="M592 240 v22 M581 251 h22"/>
+  </g>
+</svg>

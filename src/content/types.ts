@@ -15,6 +15,25 @@ export interface Project {
   slug: string
   title: string
   description: string
+  /** One-line summary shown on the grid card and the Next Project card. */
+  summary: string
+  /** Hand-built SVG thumbnail, e.g. /thumbs/<slug>.svg */
+  thumb: string
+  /** Extra paragraphs for the detail page (after `description`). */
+  detail: string[]
+  /** Highlights list for the detail page. */
+  features: string[]
+  tags: string[]
+  link?: string
+  linkLabel?: string
+  status?: string
+}
+
+/** In-progress GitHub entries stay simple rows: no detail page needed. */
+export interface SimpleProject {
+  slug: string
+  title: string
+  description: string
   tags: string[]
   link?: string
   linkLabel?: string
@@ -40,7 +59,18 @@ export interface SiteContent {
   about: { heading: string; paragraphs: string[] }
   experience: { heading: string; items: ExperienceItem[] }
   skills: { heading: string; intro: string; clusters: SkillCluster[] }
-  projects: { heading: string; intro: string; inProgressHeading: string; items: Project[]; inProgress: Project[] }
+  projects: {
+    heading: string
+    intro: string
+    inProgressHeading: string
+    viewProjectLabel: string
+    backLabel: string
+    liveViewLabel: string
+    featuresHeading: string
+    nextProjectLabel: string
+    items: Project[]
+    inProgress: SimpleProject[]
+  }
   certifications: { heading: string; items: Certification[] }
   education: { heading: string; items: EducationItem[] }
   contact: { heading: string; body: string; emailLabel: string; locationLabel: string }
