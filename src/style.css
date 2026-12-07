@@ -15,7 +15,17 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  /* v4: cream -> deep blue -> dark gradient mirrors the 3D hero story and
+     doubles as the graceful fallback if WebGL fails (canvas stays blank). */
+  background: linear-gradient(
+    to bottom,
+    #f3ead9 0,
+    #eee1c6 48vh,
+    #7d94c4 105vh,
+    #0d2450 155vh,
+    #0b0e13 220vh
+  );
+  background-color: var(--bg);
   color: var(--text);
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.65;
@@ -72,27 +82,22 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem 3rem; }
 
 .hero {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 2.5rem;
+  grid-template-columns: 1fr;
   align-items: center;
+  min-height: 92vh;
   padding: 4.5rem 0 3.5rem;
+  color: #24304a;
 }
-.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0.4rem 0 0.8rem; }
-.hero-role { color: var(--accent); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin: 0; }
-.hero-tagline { font-size: 1.35rem; font-weight: 600; margin: 0 0 0.8rem; }
-.hero-sub { color: var(--muted); margin: 0 0 0.6rem; }
-.hero-location { color: var(--muted); font-size: 0.95rem; }
-.hero-photo img {
-  width: 100%;
-  max-width: 340px;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  display: block;
-  margin-left: auto;
-}
+.hero-text { max-width: 620px; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0.4rem 0 0.8rem; color: #1d2a44; }
+.hero-role { color: #c25e10; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin: 0; }
+.hero-tagline { font-size: 1.35rem; font-weight: 600; margin: 0 0 0.8rem; color: #24304a; }
+.hero-sub { color: #5b6577; margin: 0 0 0.6rem; }
+.hero-location { color: #5b6577; font-size: 0.95rem; }
+.hero .btn-primary { background: #2f6bd8; border-color: #2f6bd8; color: #ffffff; }
+.hero .btn-primary:hover { color: #ffffff; opacity: 0.9; }
+.hero .btn-ghost { background: rgba(255, 255, 255, 0.55); border-color: rgba(36, 48, 74, 0.35); color: #24304a; }
+.hero .btn-ghost:hover { border-color: #2f6bd8; color: #24304a; }
 
 .btn {
   display: inline-flex;
@@ -113,6 +118,21 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem 3rem; }
 .hero-cta, .contact-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.4rem; }
 
 .section { padding: 2.8rem 0; border-top: 1px solid var(--border); }
+
+/* v4: About sits in the deep-blue hologram zone of the 3D story — a glass
+   panel keeps its text readable over the animated scene. Fix pass: the
+   panel is narrowed and left-aligned so the hologram stands visibly
+   BESIDE the text (right side of the screen) instead of behind it. */
+#about {
+  background: rgba(7, 16, 34, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 2.4rem 2rem;
+  margin: 2.8rem auto 2.8rem 0;
+  max-width: 620px;
+}
 .section h2 { font-size: 1.9rem; margin: 0 0 1.2rem; }
 .section-intro { color: var(--muted); margin-top: -0.6rem; }
 .subheading { margin: 2rem 0 1rem; font-size: 1.25rem; }
@@ -171,8 +191,28 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem 3rem; }
   font-size: 0.92rem;
 }
 
+/* Mid widths: the enlarged, right-shifted desk set can still sit behind
+   the hero text, so give the text the same cream backing panel as mobile. */
+@media (min-width: 761px) and (max-width: 1150px) {
+  .hero-text {
+    background: rgba(246, 239, 224, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    padding: 1.4rem 1.3rem;
+  }
+}
+
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
-  .hero-photo img { margin: 0 auto; }
+  .hero { padding-top: 2.5rem; min-height: 0; }
+  /* Keep hero text readable where the 3D desk sits behind it on narrow screens. */
+  .hero-text {
+    background: rgba(246, 239, 224, 0.86);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    padding: 1.4rem 1.3rem;
+  }
+  #about { padding: 1.8rem 1.3rem; }
   .nav { margin-left: 0; }
 }
