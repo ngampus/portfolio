@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import gsap from 'gsap'
 import { contents, type Locale } from './content'
 import { social } from './content/social'
+import type { SceneHandle } from './three/networkScene'
+
+let sceneHandle: SceneHandle | null = null
 
 const stored = localStorage.getItem('portfolio-locale')
 const locale = ref<Locale>(stored === 'id' ? 'id' : 'en')
@@ -16,6 +19,29 @@ function toggleLocale() {
 
 onMounted(() => {
   document.documentElement.lang = locale.value
+  // Lazy-init the immersive 3D background after first paint; a WebGL failure
+  // simply leaves the CSS background in place.
+  const startScene = () => {
+    import('./three/networkScene')
+      .then(({ initNetworkScene }) => {
+        const canvas = document.getElementById('scene-bg') as HTMLCanvasElement | null
+        if (canvas) {
+          try {
+            sceneHandle = initNetworkScene(canvas)
+          } catch {
+            sceneHandle = null
+          }
+        }
+      })
+      .catch(() => {
+        sceneHandle = null
+      })
+  }
+  if ('requestIdleCallback' in window) {
+    ;(window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(startScene, { timeout: 1200 })
+  } else {
+    setTimeout(startScene, 250)
+  }
   gsap.from('.reveal', {
     y: 28,
     opacity: 0,
@@ -25,9 +51,15 @@ onMounted(() => {
     clearProps: 'all',
   })
 })
+
+onBeforeUnmount(() => {
+  sceneHandle?.destroy()
+  sceneHandle = null
+})
 </script>
 
 <template>
+  <canvas id="scene-bg" aria-hidden="true"></canvas>
   <header class="site-header">
     <a class="brand" href="#top">Rangga Chandra Nugraha</a>
     <nav class="nav" :aria-label="locale === 'en' ? 'Main navigation' : 'Navigasi utama'">
